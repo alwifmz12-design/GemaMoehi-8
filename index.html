@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GEMA MOEHI #8 — Program Kerja &amp; Rapat Pleno</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cinzel & Cormorant Garamond (Klasik Kerajaan) + Plus Jakarta Sans (Bersih & Mudah Dibaca) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: {
+              950: '#1D130E',
+              900: '#2C1E16',
+              800: '#3E2723',
+            },
+            mahogany: {
+              700: '#5D4037',
+              600: '#795548',
+              500: '#8D6E63',
+            },
+            parchment: {
+              50: '#FAF6F0',
+              100: '#F5EFE6',
+              200: '#E8DEC8',
+              300: '#D7C8AC',
+            },
+            antique: {
+              gold: '#9E7B2F',
+              light: '#C5A059',
+              dark: '#7A5C1E',
+            }
+          },
+          fontFamily: {
+            royal: ['Cinzel', 'serif'],
+            serifClassic: ['Cormorant Garamond', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Tekstur kertas perkamen halus tanpa clutter */
+    body {
+      background-color: #FAF6F0;
+      color: #2C1E16;
+      background-image:
+        radial-gradient(rgba(93, 64, 55, 0.045) 1px, transparent 0),
+        radial-gradient(rgba(158, 123, 47, 0.03) 1px, transparent 0);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+
+    /* Bingkai arsip tipis klasik */
+    .royal-frame {
+      border: 1px solid #D7C8AC;
+      box-shadow: 0 1px 3px rgba(44, 30, 22, 0.04);
+      position: relative;
+    }
+
+    .royal-frame::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 1px solid rgba(158, 123, 47, 0.25);
+      pointer-events: none;
+      border-radius: inherit;
+    }
+
+    /* Animasi Tetesan Air & Riak Konsentris (Water Droplet & Ripple Effect) */
+    @keyframes dropletFall {
+      0% {
+        transform: translate(-50%, -22px) scale(0.5);
+        opacity: 0;
+      }
+      45% {
+        transform: translate(-50%, 0px) scale(1);
+        opacity: 0.95;
+      }
+      100% {
+        transform: translate(-50%, 2px) scale(0.2);
+        opacity: 0;
+      }
+    }
+
+    @keyframes waterRipple {
+      0% {
+        width: 10px;
+        height: 10px;
+        opacity: 0.85;
+        border-width: 2px;
+      }
+      50% {
+        opacity: 0.45;
+      }
+      100% {
+        width: 150px;
+        height: 150px;
+        opacity: 0;
+        border-width: 1px;
+      }
+    }
+
+    .water-droplet {
+      position: absolute;
+      width: 10px;
+      height: 14px;
+      background: radial-gradient(circle at 35% 35%, #E8DEC8, #9E7B2F 70%, #5D4037);
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      pointer-events: none;
+      z-index: 30;
+      animation: dropletFall 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+
+    .water-ripple-ring {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      border-radius: 9999px;
+      border-style: solid;
+      border-color: #9E7B2F;
+      background: radial-gradient(circle, rgba(158, 123, 47, 0.12) 0%, rgba(158, 123, 47, 0) 70%);
+      pointer-events: none;
+      z-index: 25;
+      animation: waterRipple 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Transisi mulus untuk akordeon timeline */
+    .timeline-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .timeline-content.open {
+      grid-template-rows: 1fr;
+    }
+    .timeline-inner {
+      overflow: hidden;
+    }
+
+    /* Custom Scrollbar minimalis */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F5EFE6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C8B696;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #8D6E63;
+    }
+  </style>
+</head>
+
+<body class="font-sans antialiased selection:bg-antique-gold/20 selection:text-espresso-900">
+
+  <!-- Top Navigation Bar (Minimalis & Sticky) -->
+  <header class="sticky top-0 z-40 bg-parchment-50/90 backdrop-blur-sm border-b border-parchment-300/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+      <a href="#beranda" class="flex items-center gap-2.5 group">
+        <!-- Minimalist Royal Crest SVG -->
+        <svg class="w-6 h-6 text-antique-gold transition-transform duration-300 group-hover:scale-105" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M12 2L14.8 7.5L21 8.5L16.5 13L17.6 19.2L12 16.2L6.4 19.2L7.5 13L3 8.5L9.2 7.5L12 2Z" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="12" cy="11.5" r="2" fill="currentColor"/>
+        </svg>
+        <span class="font-royal font-semibold tracking-wider text-sm sm:text-base text-espresso-900">
+          GEMA MOEHI <span class="text-antique-gold">#8</span>
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-xs font-medium tracking-wide uppercase text-mahogany-700">
+        <a href="#tentang" class="hover:text-espresso-900 transition-colors py-1">Tentang Acara</a>
+        <a href="#timeline" class="hover:text-espresso-900 transition-colors py-1">Lini Masa</a>
+        <a href="#divisi" class="hover:text-espresso-900 transition-colors py-1">Target Divisi</a>
+        <a href="#ketentuan" class="hover:text-espresso-900 transition-colors py-1">Ketentuan Pleno</a>
+        <a href="#kepanitiaan" class="hover:text-espresso-900 transition-colors py-1">Kepanitiaan</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobileMenuBtn" aria-label="Buka Navigasi" class="md:hidden p-2 rounded-lg text-espresso-800 hover:bg-parchment-200/70 transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="hidden md:hidden bg-parchment-100 border-b border-parchment-300 px-4 py-3 space-y-2 text-xs font-medium uppercase tracking-wider text-espresso-800">
+      <a href="#tentang" class="block py-2 px-2 rounded hover:bg-parchment-200/60">Tentang Acara</a>
+      <a href="#timeline" class="block py-2 px-2 rounded hover:bg-parchment-200/60">Lini Masa</a>
+      <a href="#divisi" class="block py-2 px-2 rounded hover:bg-parchment-200/60">Target Divisi</a>
+      <a href="#ketentuan" class="block py-2 px-2 rounded hover:bg-parchment-200/60">Ketentuan Pleno</a>
+      <a href="#kepanitiaan" class="block py-2 px-2 rounded hover:bg-parchment-200/60">Kepanitiaan</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="beranda" class="max-w-5xl mx-auto px-4 sm:px-6 pb-20">
+
+    <!-- 1. HERO / HEADER MINIMALIS -->
+    <section class="pt-12 pb-14 sm:pt-16 sm:pb-20 text-center">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-parchment-100 border border-parchment-300 text-[11px] font-medium uppercase tracking-[0.18em] text-mahogany-700 mb-6">
+        <span class="w-1.5 h-1.5 rounded-full bg-antique-gold"></span>
+        Program Kerja &amp; Rapat Pleno
+      </div>
+
+      <h1 class="font-royal text-3xl sm:text-5xl md:text-6xl font-bold tracking-wide text-espresso-900 leading-tight">
+        GEMA MOEHI <span class="text-antique-gold">#8</span>
+      </h1>
+
+      <p class="font-serifClassic italic text-lg sm:text-2xl text-mahogany-700 mt-3 max-w-2xl mx-auto">
+        Malam Perpisahan “Agit” — Kelas 12 Periode 2025/2026
+      </p>
+
+      <!-- Ornamen Garis Pemisah Klasik -->
+      <div class="flex items-center justify-center gap-3 my-7 max-w-xs mx-auto">
+        <div class="h-px flex-1 bg-gradient-to-r from-transparent to-parchment-300"></div>
+        <svg class="w-4 h-4 text-antique-gold" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/>
+        </svg>
+        <div class="h-px flex-1 bg-gradient-to-l from-transparent to-parchment-300"></div>
+      </div>
+
+      <!-- Info Ringkas Tanggal Pelaksanaan -->
+      <div class="inline-flex flex-col sm:flex-row items-center gap-2 sm:gap-6 px-6 py-3.5 rounded-xl bg-parchment-100/90 border border-parchment-300 text-sm text-espresso-800">
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-antique-gold shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="18" rx="2"/>
+            <path d="M16 2v4M8 2v4M3 10h18"/>
+          </svg>
+          <span>Hari Pelaksanaan: <strong class="font-semibold text-espresso-900">Sabtu, 24 April 2027</strong></span>
+        </div>
+        <span class="hidden sm:inline text-parchment-300">|</span>
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-antique-gold shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+          <span>Tema Visual: <strong class="font-semibold text-espresso-900">Fantasi Kerajaan</strong></span>
+        </div>
+      </div>
+
+      <!-- Quick Action Anchors -->
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <a href="#timeline" class="px-5 py-2.5 rounded-lg bg-espresso-900 text-parchment-50 text-xs sm:text-sm font-medium tracking-wide hover:bg-espresso-800 transition-colors">
+          Jelajahi Lini Masa
+        </a>
+        <a href="#divisi" class="px-5 py-2.5 rounded-lg bg-parchment-100 text-espresso-900 border border-parchment-300 text-xs sm:text-sm font-medium tracking-wide hover:bg-parchment-200/70 transition-colors">
+          Target Tiap Divisi
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. TENTANG GEMA MOEHI #8 -->
+    <section id="tentang" class="scroll-mt-20 py-10 border-t border-parchment-300/70">
+      <div class="mb-6">
+        <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-antique-gold">Bagian I — Hakikat Acara</span>
+        <h2 class="font-royal text-2xl sm:text-3xl font-semibold text-espresso-900 mt-1">Tentang Gema Moehi #8</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Narasi Utama -->
+        <div class="lg:col-span-7 royal-frame bg-parchment-100/70 rounded-xl p-6 sm:p-7 space-y-4 text-sm sm:text-[15px] leading-relaxed text-espresso-800">
+          <p>
+            <strong class="text-espresso-900 font-semibold">Gema Moehi #8</strong> merupakan agenda rutin tahunan yang telah kembali diselenggarakan selama dua tahun sebelumnya. Acara ini hadir khusus sebagai persembahan perpisahan bagi <strong class="text-espresso-900 font-semibold">“Agit” (Siswa-Siswi Kelas 12 Periode 2025/2026)</strong>.
+          </p>
+          <p>
+            Rangkaian acara akan dimeriahkan oleh beragam pertunjukan kreatif dari perwakilan <strong class="text-espresso-900 font-semibold">Kelas 10 dan Kelas 11</strong>, penampilan spesial dalam <strong class="text-espresso-900 font-semibold">Konser Guest Star</strong>, serta ditutup dengan momen puncak seremonial perpisahan Kelas 12.
+          </p>
+
+          <!-- Sorotan Rangkaian Utama -->
+          <div class="grid grid-cols-3 gap-2.5 pt-2">
+            <div class="p-3 rounded-lg bg-parchment-50 border border-parchment-200 text-center">
+              <div class="font-serifClassic font-bold text-base sm:text-lg text-espresso-900">Kelas 10 &amp; 11</div>
+              <div class="text-[11px] text-mahogany-600 mt-0.5">Pertunjukan Penampil</div>
+            </div>
+            <div class="p-3 rounded-lg bg-parchment-50 border border-parchment-200 text-center">
+              <div class="font-serifClassic font-bold text-base sm:text-lg text-espresso-900">Guest Star</div>
+              <div class="text-[11px] text-mahogany-600 mt-0.5">Konser Hiburan</div>
+            </div>
+            <div class="p-3 rounded-lg bg-parchment-50 border border-parchment-200 text-center">
+              <div class="font-serifClassic font-bold text-base sm:text-lg text-espresso-900">Puncak Agit</div>
+              <div class="text-[11px] text-mahogany-600 mt-0.5">Perpisahan Kelas 12</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Klarifikasi Tegas & Info Status -->
+        <div class="lg:col-span-5 space-y-4">
+          <!-- Kotak Klarifikasi -->
+          <div class="rounded-xl bg-espresso-900 text-parchment-50 p-6 border border-antique-gold/40">
+            <div class="flex items-center gap-2 text-antique-light text-xs font-semibold uppercase tracking-widest mb-2">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"/>
+                <path stroke-linecap="round" d="M12 8v4m0 4h.01"/>
+              </svg>
+              Catatan Penting (Klarifikasi)
+            </div>
+            <p class="font-serifClassic text-lg sm:text-xl leading-snug text-parchment-100">
+              “Gema Moehi <span class="underline decoration-antique-light underline-offset-4 font-semibold">BUKAN</span> merupakan perayaan HUT SMA Muhammadiyah.”
+            </p>
+            <p class="text-xs text-parchment-300 mt-2.5 leading-relaxed">
+              Seluruh konsep, publikasi, dan narasi yang disusun oleh panitia maupun divisi wajib berfokus pada perpisahan angkatan Kelas 12 Periode 2025/2026.
+            </p>
+          </div>
+
+          <!-- Status Kepanitiaan Singkat -->
+          <div class="rounded-xl bg-parchment-100 border border-parchment-300 p-5 flex items-center justify-between gap-4">
+            <div>
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-mahogany-600">Susunan Kepanitiaan</div>
+              <div class="text-sm font-semibold text-espresso-900 mt-0.5">Akan diisi pada 11 Desember 2026</div>
+            </div>
+            <a href="#kepanitiaan" class="shrink-0 px-3 py-1.5 rounded-lg bg-parchment-50 border border-parchment-300 text-xs font-medium text-espresso-800 hover:bg-parchment-200/70 transition-colors">
+              Lihat Slot
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. LINI MASA (TIMELINE) DENGAN EFEK TETESAN AIR -->
+    <section id="timeline" class="scroll-mt-20 py-12 border-t border-parchment-300/70">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-antique-gold">Bagian II — Alur Persiapan</span>
+          <h2 class="font-royal text-2xl sm:text-3xl font-semibold text-espresso-900 mt-1">Lini Masa &amp; Agenda Rapat</h2>
+          <p class="text-xs sm:text-sm text-mahogany-700 mt-1">
+            Sentuh atau klik titik jadwal di bawah untuk memunculkan riak air serta rincian target rapat.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="expandAllTimeline" class="px-3 py-1.5 rounded-lg bg-parchment-100 border border-parchment-300 text-xs font-medium text-espresso-800 hover:bg-parchment-200/70 transition-colors">
+            Buka Semua
+          </button>
+          <button id="collapseAllTimeline" class="px-3 py-1.5 rounded-lg bg-parchment-100 border border-parchment-300 text-xs font-medium text-espresso-800 hover:bg-parchment-200/70 transition-colors">
+            Tutup Semua
+          </button>
+        </div>
+      </div>
+
+      <!-- Container Jalur Timeline -->
+      <div id="timelineContainer" class="relative pl-7 sm:pl-10 space-y-4">
+        <!-- Garis Vertikal Utama -->
+        <div class="absolute left-3 sm:left-4 top-2 bottom-6 w-px bg-gradient-to-b from-antique-gold via-mahogany-500/50 to-parchment-300"></div>
+        <!-- Item Timeline di-render melalui JavaScript agar rapi dan interaktif -->
+      </div>
+
+      <!-- Catatan Akhir Timeline -->
+      <div class="mt-6 pl-7 sm:pl-10">
+        <div class="rounded-xl bg-parchment-100/80 border border-dashed border-mahogany-500/60 p-4 flex items-center gap-3 text-xs sm:text-sm text-mahogany-700">
+          <svg class="w-4 h-4 text-antique-gold shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"/>
+            <path stroke-linecap="round" d="M12 6v6l4 2"/>
+          </svg>
+          <span><em>*Timeline selanjutnya menunggu Kalender Pendidikan (Kaldik) resmi dari Sekolah.</em></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TARGET DIVISI (PLENO 1 & PERSIAPAN) -->
+    <section id="divisi" class="scroll-mt-20 py-12 border-t border-parchment-300/70">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-antique-gold">Bagian III — Mandat Kerja</span>
+          <h2 class="font-royal text-2xl sm:text-3xl font-semibold text-espresso-900 mt-1">Target &amp; Tugas Tiap Divisi</h2>
+          <p class="text-xs sm:text-sm text-mahogany-700 mt-1">
+            Mandat kerja mulai Pleno 1 (11 Desember 2026). Klik item tugas untuk menandai progres simulasi rapat.
+          </p>
+        </div>
+
+        <!-- Ringkasan Progres Simulasi -->
+        <div class="bg-parchment-100 border border-parchment-300 rounded-xl px-4 py-2.5 flex items-center gap-4">
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-mahogany-600 font-semibold">Progres Checklist</div>
+            <div class="text-sm font-bold text-espresso-900"><span id="completedCount">0</span> / <span id="totalCount">30</span> Tugas</div>
+          </div>
+          <div class="w-24 h-2 bg-parchment-200 rounded-full overflow-hidden">
+            <div id="progressBar" class="h-full bg-antique-gold transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <button id="resetChecklistBtn" title="Reset Checklist" class="text-xs text-mahogany-600 hover:text-espresso-900 underline">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Tab Divisi -->
+      <div id="divisionTabs" class="flex flex-wrap gap-2 mb-6">
+        <button data-div="all" class="div-tab active px-3.5 py-2 rounded-lg text-xs font-medium transition-colors bg-espresso-900 text-parchment-50">
+          Semua Divisi
+        </button>
+        <button data-div="acara" class="div-tab px-3.5 py-2 rounded-lg text-xs font-medium transition-colors bg-parchment-100 text-espresso-800 border border-parchment-300 hover:bg-parchment-200/70">
+          Acara (11)
+        </button>
+        <button data-div="humas" class="div-tab px-3.5 py-2 rounded-lg text-xs font-medium transition-colors bg-parchment-100 text-espresso-800 border border-parchment-300 hover:bg-parchment-200/70">
+          Humas &amp; Sponsorship (8)
+        </button>
+        <button data-div="dokpub" class="div-tab px-3.5 py-2 rounded-lg text-xs font-medium transition-colors bg-parchment-100 text-espresso-800 border border-parchment-300 hover:bg-parchment-200/70">
+          Dokumentasi &amp; Publikasi (5)
+        </button>
+        <button data-div="perlengkapan" class="div-tab px-3.5 py-2 rounded-lg text-xs font-medium transition-colors bg-parchment-100 text-espresso-800 border border-parchment-300 hover:bg-parchment-200/70">
+          Perlengkapan (3)
+        </button>
+        <button data-div="konsumsi" class="div-tab px-3.5 py-2 rounded-lg text-xs font-medium transition-colors bg-parchment-100 text-espresso-800 border border-parchment-300 hover:bg-parchment-200/70">
+          Konsumsi (3)
+        </button>
+      </div>
+
+      <!-- Daftar Kartu Divisi -->
+      <div id="divisionGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Kartu Divisi di-render melalui JavaScript -->
+      </div>
+    </section>
+
+    <!-- 5. KETENTUAN & TATA TERTIB RAPAT PLENO -->
+    <section id="ketentuan" class="scroll-mt-20 py-12 border-t border-parchment-300/70">
+      <div class="mb-6">
+        <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-antique-gold">Bagian IV — Disiplin Forum</span>
+        <h2 class="font-royal text-2xl sm:text-3xl font-semibold text-espresso-900 mt-1">Ketentuan &amp; Tata Tertib Rapat Pleno</h2>
+      </div>
+
+      <!-- Maklumat Sanksi Kehadiran (Royal Decree Style Minimalis) -->
+      <div class="royal-frame rounded-xl bg-parchment-100 p-6 sm:p-8 mb-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-4 border-b border-parchment-300">
+          <div class="flex items-center gap-2.5">
+            <svg class="w-5 h-5 text-espresso-900" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+            </svg>
+            <h3 class="font-royal font-semibold text-base sm:text-lg tracking-wide text-espresso-900">
+              Maklumat Kehadiran &amp; Keanggotaan Panitia
+            </h3>
+          </div>
+          <span class="inline-block px-2.5 py-0.5 rounded bg-espresso-900 text-parchment-50 text-[10px] font-semibold uppercase tracking-widest w-fit">
+            Aturan Mutlak
+          </span>
+        </div>
+
+        <blockquote class="font-serifClassic text-xl sm:text-2xl text-espresso-900 leading-relaxed">
+          “Jika panitia tidak mengikuti Rapat Pleno sebanyak <strong class="font-bold text-espresso-950 underline decoration-antique-gold decoration-2 underline-offset-4">2x tanpa sebuah perizinan</strong>, atau dengan <strong class="font-bold text-espresso-950 underline decoration-antique-gold decoration-2 underline-offset-4">perizinan yang tidak jelas</strong>, maka panitia dinyatakan <strong class="text-red-900 font-bold">keluar dari kepanitiaan Gema Moehi #8</strong>.”
+        </blockquote>
+      </div>
+
+      <!-- 3 Pilar Efisiensi Rapat Pleno -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="rounded-xl bg-parchment-50 border border-parchment-300 p-5">
+          <div class="text-xs font-royal font-bold text-antique-gold mb-1.5">01. KETEPATAN WAKTU</div>
+          <h4 class="font-semibold text-sm text-espresso-900 mb-1.5">Hadir Sebelum Pleno Dimulai</h4>
+          <p class="text-xs text-mahogany-700 leading-relaxed">
+            Seluruh panitia wajib hadir tepat waktu di <strong>Mushola Umar bin Khattab</strong> sesuai jam yang ditetapkan (08:00 atau 09:00 WIB) agar pembahasan tidak molor.
+          </p>
+        </div>
+
+        <div class="rounded-xl bg-parchment-50 border border-parchment-300 p-5">
+          <div class="text-xs font-royal font-bold text-antique-gold mb-1.5">02. KESIAPAN PROGRES</div>
+          <h4 class="font-semibold text-sm text-espresso-900 mb-1.5">Bawa Laporan &amp; Opsi Solusi</h4>
+          <p class="text-xs text-mahogany-700 leading-relaxed">
+            Setiap koordinator dan anggota divisi membawa catatan hasil kerja serta opsi solusi atas kendala lapangan agar forum langsung mengambil keputusan.
+          </p>
+        </div>
+
+        <div class="rounded-xl bg-parchment-50 border border-parchment-300 p-5">
+          <div class="text-xs font-royal font-bold text-antique-gold mb-1.5">03. FOKUS &amp; TUNTAS</div>
+          <h4 class="font-semibold text-sm text-espresso-900 mb-1.5">Diskusi Terarah Sesuai Target</h4>
+          <p class="text-xs text-mahogany-700 leading-relaxed">
+            Pembahasan berfokus pada penyelesaian target tiap pleno (Tema, Rundown, Proposal, Guest Star, hingga Laporan Domisili) tanpa melebar keluar topik.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KEPANITIAAN (SLOT PENGISIAN 11 DESEMBER 2026) -->
+    <section id="kepanitiaan" class="scroll-mt-20 py-12 border-t border-parchment-300/70">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-antique-gold">Bagian V — Struktur Pelaksana</span>
+          <h2 class="font-royal text-2xl sm:text-3xl font-semibold text-espresso-900 mt-1">Struktur Kepanitiaan</h2>
+          <p class="text-xs sm:text-sm text-mahogany-700 mt-1">
+            Daftar resmi kepanitiaan akan ditetapkan dan diisi pada <strong>Pleno 1 (Jum'at, 11 Desember 2026)</strong>.
+          </p>
+        </div>
+
+        <button id="toggleEditPanitiaBtn" class="px-4 py-2 rounded-lg bg-espresso-900 text-parchment-50 text-xs font-medium hover:bg-espresso-800 transition-colors w-fit">
+          + Simulasi Isi Kepanitiaan
+        </button>
+      </div>
+
+      <!-- Grid Slot Kepanitiaan -->
+      <div id="panitiaGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Di-render lewat JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer Minimalis -->
+  <footer class="border-t border-parchment-300 bg-parchment-100/80 py-8">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-mahogany-700">
+      <div class="font-royal font-semibold text-espresso-900 tracking-wider">
+        GEMA MOEHI #8 — PERPISAHAN AGIT (2025/2026)
+      </div>
+      <div>
+        Pelaksanaan: Sabtu, 24 April 2027 • Tema Kerajaan Fantasi
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Simulasi Pengisian Kepanitiaan (Pengganti alert/prompt) -->
+  <div id="panitiaModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-espresso-950/60 backdrop-blur-[2px] p-4">
+    <div class="bg-parchment-50 border border-parchment-300 rounded-xl max-w-md w-full p-6 shadow-xl">
+      <div class="flex items-center justify-between pb-3 border-b border-parchment-200">
+        <h3 class="font-royal font-semibold text-base text-espresso-900">Isi Data Kepanitiaan (Pleno 1)</h3>
+        <button id="closeModalBtn" class="text-mahogany-600 hover:text-espresso-900 p-1">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <form id="panitiaForm" class="mt-4 space-y-3.5 text-xs">
+        <div>
+          <label class="block font-semibold text-espresso-800 mb-1">Posisi / Divisi</label>
+          <select id="roleSelect" class="w-full rounded-lg bg-parchment-100 border border-parchment-300 px-3 py-2 text-espresso-900 focus:outline-none focus:border-antique-gold">
+            <!-- Diisi lewat JS -->
+          </select>
+        </div>
+        <div>
+          <label class="block font-semibold text-espresso-800 mb-1">Nama Panitia / Koordinator</label>
+          <input type="text" id="memberNameInput" required placeholder="Contoh: Ahmad Fauzan (XI IPA 1)" class="w-full rounded-lg bg-parchment-100 border border-parchment-300 px-3 py-2 text-espresso-900 placeholder:text-mahogany-500 focus:outline-none focus:border-antique-gold" />
+        </div>
+        <div>
+          <label class="block font-semibold text-espresso-800 mb-1">Domisili Tempat Tinggal</label>
+          <input type="text" id="memberDomicileInput" placeholder="Contoh: Yogyakarta / Sleman / Bantul" class="w-full rounded-lg bg-parchment-100 border border-parchment-300 px-3 py-2 text-espresso-900 placeholder:text-mahogany-500 focus:outline-none focus:border-antique-gold" />
+        </div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" id="cancelModalBtn" class="px-4 py-2 rounded-lg border border-parchment-300 text-mahogany-700 hover:bg-parchment-100">
+            Batal
+          </button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-espresso-900 text-parchment-50 font-medium hover:bg-espresso-800">
+            Simpan Data
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- SCRIPT DATA & INTERAKSI -->
+  <script>
+    // ==========================================
+    // 1. DATA LINI MASA (TIMELINE) GEMA MOEHI #8
+    // ==========================================
+    const timelineData = [
+      {
+        date: "Jum'at, 11 Desember 2026",
+        title: "Rapat Pleno 1 — Pembentukan & Pembagian Mandat",
+        badge: "Pleno 1",
+        type: "pleno",
+        location: "Mushola Umar bin Khattab",
+        time: "08:00 – 11:00 WIB",
+        targets: [
+          "Follow up kepada seluruh calon Panitia Gema Moehi #8.",
+          "Pendataan domisili tempat tinggal setiap peserta rapat.",
+          "Pembagian resmi struktur kepanitiaan Gema Moehi #8.",
+          "Pembahasan & pembagian target kerja awal seluruh divisi (Acara, Humas & Sponsorship, Dokpub, Perlengkapan, Konsumsi)."
+        ]
+      },
+      {
+        date: "Rabu, 16 Desember 2026",
+        title: "Rapat Pleno 2 — Evaluasi Awal & Tambahan Target",
+        badge: "Pleno 2",
+        type: "pleno",
+        location: "Musholla Umar bin Khattab",
+        time: "09:00 – 11:45 WIB",
+        targets: [
+          "Menyelesaikan tugas-tugas yang belum tuntas pada Pleno 1.",
+          "Penetapan dan penyelarasan tambahan target di dalam masing-masing divisi."
+        ]
+      },
+      {
+        date: "Rabu, 23 Desember 2026",
+        title: "Rapat Pleno 3 — Finalisasi Mandat Pleno 1",
+        badge: "Pleno 3",
+        type: "pleno",
+        location: "Mushola Umar Bin Khattab",
+        time: "09:00 – 11:45 WIB",
+        targets: [
+          "Menyelesaikan dan memastikan seluruh tugas dari Pleno 1 sudah berstatus tuntas."
+        ]
+      },
+      {
+        date: "Rabu, 30 Desember 2026",
+        title: "Rapat Pleno 4 — Penetapan Guest Star",
+        badge: "Pleno 4",
+        type: "pleno",
+        location: "Mushola Umar Bin Khattab",
+        time: "09:00 – 11:45 WIB",
+        targets: [
+          "Penetapan tetap pilihan Guest Star yang tersedia (status harus sudah Fix)."
+        ]
+      },
+      {
+        date: "Senin, 4 Januari 2027",
+        title: "Rapat Pleno 5 — Pengesahan Berkas & Briefing Sponsorship",
+        badge: "Pleno 5",
+        type: "pleno",
+        location: "Mushola Umar bin Khattab",
+        time: "08:00 – 10:45 WIB",
+        targets: [
+          "Proposal jadi, RAB, Rundown, dan Tema acara sudah rampung semua (Wajib).",
+          "Briefing teknis untuk penyebaran Proposal Sponsorship ke perusahaan dan UMKM."
+        ]
+      },
+      {
+        date: "Selasa, 5 Januari 2027",
+        title: "Follow Up for Teachers (Presentasi kepada Guru)",
+        badge: "Koordinasi Guru",
+        type: "special",
+        location: "Lingkungan Sekolah",
+        time: "Sesuai Jadwal Koordinasi",
+        targets: [
+          "Menjelaskan konsep acara Gema Moehi #8 kepada Bapak/Ibu Guru.",
+          "Memaparkan target Guest Star serta menerima masukan maupun sanggahan dari guru jika ada.",
+          "Wajib diikuti oleh: (1) Ketua Panitia, (2) Ketua Umum & Sekretaris IPM P2026/2027, (3) Ketua Umum & Sekretaris IPM P2025/2026, (4) Ketua Scentral P2025/2026, dan (5) Perwakilan Divisi: Acara, Humas, Sponsorship."
+        ]
+      },
+      {
+        date: "Rabu, 6 Januari – Minggu, 10 Januari 2027",
+        title: "Penyebaran Proposal Sponsorship — Tahap #1",
+        badge: "Eksekusi Tahap 1",
+        type: "field",
+        location: "Sesuai Pembagian Domisili",
+        time: "5 Hari Efektif",
+        targets: [
+          "Distribusi proposal sponsorship gelombang pertama ke target PT (Perusahaan) dan bisnis UMKM."
+        ]
+      },
+      {
+        date: "Senin, 11 Januari – Minggu, 17 Januari 2027",
+        title: "Penyebaran Proposal Sponsorship — Tahap #2",
+        badge: "Eksekusi Tahap 2",
+        type: "field",
+        location: "Sesuai Pembagian Domisili",
+        time: "7 Hari Efektif",
+        targets: [
+          "Lanjutan distribusi proposal sponsorship gelombang kedua dan follow up mitra potensial."
+        ]
+      },
+      {
+        date: "Senin, 18 Januari 2027",
+        title: "Rapat Pleno 6 — Evaluasi Proposal Tahap 1 & 2",
+        badge: "Pleno 6",
+        type: "pleno",
+        location: "Musholla Umar bin Khattab",
+        time: "08:00 – 09:00 WIB",
+        targets: [
+          "Laporan hasil penyebaran proposal Tahap 1 dan Tahap 2 dari setiap kelompok domisili."
+        ]
+      },
+      {
+        date: "Senin, 18 Januari – Minggu, 24 Januari 2027",
+        title: "Penyebaran Proposal Sponsorship — Tahap #3",
+        badge: "Eksekusi Tahap 3",
+        type: "field",
+        location: "Sesuai Pembagian Domisili",
+        time: "7 Hari Efektif",
+        targets: [
+          "Distribusi proposal sponsorship gelombang ketiga sesuai pemetaan wilayah domisili."
+        ]
+      },
+      {
+        date: "Senin, 25 Januari 2027",
+        title: "Rapat Pleno 7 — Evaluasi Proposal Tahap #3",
+        badge: "Pleno 7",
+        type: "pleno",
+        location: "Mushola Umar Bin Khattab",
+        time: "08:00 – 09:00 WIB",
+        targets: [
+          "Laporan penyebaran proposal setiap domisili yang telah dibagi pada Tahap #3."
+        ]
+      },
+      {
+        date: "Senin, 25 Januari – Minggu, 30 Januari 2027",
+        title: "Penyebaran Proposal Sponsorship — Tahap #4",
+        badge: "Eksekusi Tahap 4",
+        type: "field",
+        location: "Sesuai Pembagian Domisili",
+        time: "6 Hari Efektif",
+        targets: [
+          "Distribusi proposal sponsorship gelombang keempat (tahap akhir)."
+        ]
+      },
+      {
+        date: "Senin, 1 Februari 2027",
+        title: "Pleno 7 (Lanjutan) — Laporan Akhir Penyebaran Proposal",
+        badge: "Laporan Akhir",
+        type: "pleno",
+        location: "Mushola Umar Bin Khattab",
+        time: "08:00 – 09:00 WIB",
+        targets: [
+          "Laporan terakhir untuk rekapitulasi hasil penyebaran proposal tahap akhir dari seluruh domisili."
+        ]
+      }
+    ];
+
+    // ==========================================
+    // 2. DATA TARGET TIAP DIVISI
+    // ==========================================
+    const divisionsData = [
+      {
+        id: "acara",
+        name: "Divisi Acara",
+        subtitle: "Konsep, Rundown & Manajemen Panggung",
+        tasks: [
+          { text: "Membuat Tema Gema Moehi #8.", urgent: "Harus selesai di Pleno 1" },
+          { text: "Membuat Rundown Kotor (menentukan urutan acara)." },
+          { text: "Membahas penampilan-penampilan kelas 10–11 (tempat transit, urutan tampil, konsep penampilan, dsb)." },
+          { text: "Membuat Regulasi Penampilan (draf kotor)." },
+          { text: "Membuat Syarat dan Ketentuan Guest Star di lingkungan sekolah (draf kotor)." },
+          { text: "Menentukan Master of Ceremony (MC) untuk Gema Moehi #8 (mengambil dari Lifeskill Public Speaking Moehi)." },
+          { text: "Membantu menentukan pilihan Guest Star Gema Moehi #8 sebagai opsi (bukan sebagai fix Guest Star)." },
+          { text: "Membuat jadwal (schedule) waktu Gladi Bersih untuk Kelas 10 dan Kelas 11 sebagai peserta penampil." },
+          { text: "Membuat jadwal (schedule) waktu Check Mic / Test Mic untuk Guest Star." },
+          { text: "Menentukan Ruang Transit khusus untuk Guest Star." },
+          { text: "Target tambahan yang disepakati saat Pleno 1." }
+        ]
+      },
+      {
+        id: "humas",
+        name: "Divisi Humas & Sponsorship",
+        subtitle: "Domisili, Pengondisian & Kemitraan Dana",
+        tasks: [
+          { text: "Membagi tugas domisili untuk pengondisian Siswa/Siswi." },
+          { text: "Membagi tugas domisili untuk pengondisian Penampil Kelas 10–11, serta penampil DK & IPM." },
+          { text: "Menargetkan Komersial PT (Perusahaan) atau Bisnis UMKM untuk Sponsorship, dan mencatat daftar targetnya." },
+          { text: "Membuat Range Harga untuk paket Sponsorship." },
+          { text: "Membuat Kelas Sponsorship untuk Komersial PT (Perusahaan) dan Bisnis UMKM." },
+          { text: "Membuat Benefit untuk Sponsorship sesuai dengan kelasnya masing-masing." },
+          { text: "Meneruskan draf Range Harga, Kelas Sponsorship, dan Benefit ke Sekretaris atau Sekretaris I setelah tersedia." },
+          { text: "Target tambahan lain yang disepakati saat Pleno 1." }
+        ]
+      },
+      {
+        id: "dokpub",
+        name: "Dokumentasi dan Publikasi",
+        subtitle: "Identitas Visual Kerajaan & Media",
+        tasks: [
+          { text: "Membuat Logo Gema Moehi #8 dengan Tema Fantasi Kerajaan (warna dominasi Coklat dan sub-dominasi Krem)." },
+          { text: "Membuat desain-desain publikasi pra-event Gema Moehi #8." },
+          { text: "Membuat desain Lanyard resmi panitia Gema Moehi #8." },
+          { text: "Membuat konten Videotron Gema Moehi #8 dengan menyelipkan logo-logo Sponsorship." },
+          { text: "Target tambahan saat Pleno 1." }
+        ]
+      },
+      {
+        id: "perlengkapan",
+        name: "Divisi Perlengkapan",
+        subtitle: "Vendor Teknis & Logistik Acara",
+        tasks: [
+          { text: "Menentukan Vendor Panggung, Sound System, dan Videotron." },
+          { text: "Mencatat seluruh keperluan barang apa saja yang dibutuhkan selama acara." },
+          { text: "Target tambahan lain saat Pleno 1." }
+        ]
+      },
+      {
+        id: "konsumsi",
+        name: "Divisi Konsumsi",
+        subtitle: "Jamuan Guest Star & Logistik Panitia",
+        tasks: [
+          { text: "Menentukan konsumsi dan riders makan untuk Guest Star." },
+          { text: "Menentukan menu makan untuk seluruh Panitia Gema Moehi #8." },
+          { text: "Target tambahan lain saat Pleno 1." }
+        ]
+      }
+    ];
+
+    // ==========================================
+    // 3. DATA SLOT KEPANITIAAN
+    // ==========================================
+    const defaultPanitiaSlots = [
+      { role: "Ketua Panitia", person: "Belum Diisi (11 Des 2026)", domicile: "-" },
+      { role: "Sekretaris & Sekretaris I", person: "Belum Diisi (11 Des 2026)", domicile: "-" },
+      { role: "Bendahara", person: "Belum Diisi (11 Des 2026)", domicile: "-" },
+      { role: "Koordinator Acara", person: "Belum Diisi (11 Des 2026)", domicile: "-" },
+      { role: "Koordinator Humas", person: "Belum Diisi (11 Des 2026)", domicile: "-" },
+      { role: "Koordinator Sponsorship", person: "Belum Diisi (11 Des 2026)", domicile: "-" },
+      { role: "Koordinator Dokpub", person: "Belum Diisi (11 Des 2026)", domicile: "-" },
+      { role: "Koordinator Perlengkapan & Konsumsi", person: "Belum Diisi (11 Des 2026)", domicile: "-" }
+    ];
+
+    // ==========================================
+    // 4. EFEK TETESAN AIR (WATER DROPLET + RIPPLE)
+    // ==========================================
+    function triggerWaterDropEffect(targetElement, event) {
+      const rect = targetElement.getBoundingClientRect();
+      // Tentukan koordinat klik; jika dipicu lewat keyboard, gunakan posisi node kiri
+      let x = 24;
+      let y = 26;
+
+      if (event && typeof event.clientX === 'number' && event.clientX !== 0) {
+        x = event.clientX - rect.left;
+        y = event.clientY - rect.top;
+      }
+
+      // 1. Tetesan air jatuh
+      const droplet = document.createElement('span');
+      droplet.className = 'water-droplet';
+      droplet.style.left = `${x}px`;
+      droplet.style.top = `${y}px`;
+      targetElement.appendChild(droplet);
+
+      // 2. Tiga gelombang riak air konsentris
+      [0, 140, 280].forEach((delay) => {
+        setTimeout(() => {
+          const ripple = document.createElement('span');
+          ripple.className = 'water-ripple-ring';
+          ripple.style.left = `${x}px`;
+          ripple.style.top = `${y}px`;
+          targetElement.appendChild(ripple);
+
+          ripple.addEventListener('animationend', () => {
+            ripple.remove();
+          });
+        }, delay);
+      });
+
+      droplet.addEventListener('animationend', () => {
+        droplet.remove();
+      });
+    }
+
+    // ==========================================
+    // 5. RENDER TIMELINE INTERAKTIF
+    // ==========================================
+    const timelineContainer = document.getElementById('timelineContainer');
+
+    function renderTimeline() {
+      timelineData.forEach((item, index) => {
+        const isFirst = index === 0;
+        const wrapper = document.createElement('div');
+        wrapper.className = 'relative group';
+
+        // Warna badge berdasarkan jenis agenda
+        let badgeStyle = 'bg-parchment-200/80 text-espresso-800 border-parchment-300';
+        let nodeStyle = 'bg-parchment-50 border-mahogany-600';
+        if (item.type === 'pleno') {
+          badgeStyle = 'bg-espresso-900 text-parchment-50 border-espresso-900';
+          nodeStyle = 'bg-antique-gold border-espresso-900';
+        } else if (item.type === 'special') {
+          badgeStyle = 'bg-antique-gold/20 text-espresso-900 border-antique-gold/50';
+          nodeStyle = 'bg-espresso-800 border-antique-gold';
+        }
+
+        wrapper.innerHTML = `
+          <!-- Titik Node pada Garis Vertikal -->
+          <span class="timeline-node absolute -left-[22px] sm:-left-[30px] top-5 w-3.5 h-3.5 rounded-full border-2 ${nodeStyle} transition-transform duration-300 group-hover:scale-125 z-10"></span>
+
+          <!-- Kartu Agenda (Relative + Overflow Hidden untuk Water Ripple) -->
+          <div class="timeline-card relative overflow-hidden rounded-xl bg-parchment-100/85 hover:bg-parchment-100 border border-parchment-300 transition-colors cursor-pointer select-none" data-index="${index}">
+            <div class="p-4 sm:p-5 flex items-start justify-between gap-4">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="inline-block px-2.5 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider border ${badgeStyle}">
+                    ${item.badge}
+                  </span>
+                  <span class="text-xs font-semibold text-mahogany-700">${item.date}</span>
+                </div>
+                <h3 class="font-serifClassic font-bold text-lg sm:text-xl text-espresso-900 leading-snug">
+                  ${item.title}
+                </h3>
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-mahogany-600 pt-0.5">
+                  <span class="inline-flex items-center gap-1">
+                    <svg class="w-3.5 h-3.5 text-antique-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-4.35-6-10a6 6 0 1112 0c0 5.65-6 10-6 10z"/>
+                      <circle cx="12" cy="11" r="2"/>
+                    </svg>
+                    ${item.location}
+                  </span>
+                  <span class="inline-flex items-center gap-1">
+                    <svg class="w-3.5 h-3.5 text-antique-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <circle cx="12" cy="12" r="9"/>
+                      <path stroke-linecap="round" d="M12 7v5l3 2"/>
+                    </svg>
+                    ${item.time}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Ikon Chevron -->
+              <div class="p-1.5 rounded-lg bg-parchment-50 border border-parchment-200 text-mahogany-700 transition-transform duration-300 chevron-icon ${isFirst ? 'rotate-180' : ''}">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Konten Detail Target Rapat (Accordion) -->
+            <div class="timeline-content ${isFirst ? 'open' : ''}">
+              <div class="timeline-inner">
+                <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-2 border-t border-parchment-200/80 bg-parchment-50/70">
+                  <div class="text-[11px] font-semibold uppercase tracking-wider text-antique-dark mb-2">
+                    Target &amp; Agenda Pembahasan:
+                  </div>
+                  <ul class="space-y-1.5 text-xs sm:text-sm text-espresso-800">
+                    ${item.targets.map(t => `
+                      <li class="flex items-start gap-2.5 leading-relaxed">
+                        <span class="w-1.5 h-1.5 rounded-full bg-antique-gold mt-2 shrink-0"></span>
+                        <span>${t}</span>
+                      </li>
+                    `).join('')}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        timelineContainer.appendChild(wrapper);
+      });
+
+      // Event listener klik pada setiap kartu timeline
+      document.querySelectorAll('.timeline-card').forEach(card => {
+        card.addEventListener('click', function (e) {
+          // Jalankan efek tetesan air & riak pada titik yang diklik
+          triggerWaterDropEffect(this, e);
+
+          // Toggle buka/tutup detail
+          const content = this.querySelector('.timeline-content');
+          const chevron = this.querySelector('.chevron-icon');
+          content.classList.toggle('open');
+          chevron.classList.toggle('rotate-180');
+        });
+      });
+    }
+
+    // Tombol Buka Semua / Tutup Semua Timeline
+    document.getElementById('expandAllTimeline').addEventListener('click', () => {
+      document.querySelectorAll('.timeline-card').forEach(card => {
+        card.querySelector('.timeline-content').classList.add('open');
+        card.querySelector('.chevron-icon').classList.add('rotate-180');
+      });
+    });
+
+    document.getElementById('collapseAllTimeline').addEventListener('click', () => {
+      document.querySelectorAll('.timeline-card').forEach(card => {
+        card.querySelector('.timeline-content').classList.remove('open');
+        card.querySelector('.chevron-icon').classList.remove('rotate-180');
+      });
+    });
+
+    // ==========================================
+    // 6. RENDER TARGET DIVISI & CHECKLIST INTERAKTIF
+    // ==========================================
+    const divisionGrid = document.getElementById('divisionGrid');
+    let checkedTasks = JSON.parse(localStorage.getItem('gemaMoehi8_tasks') || '{}');
+    let activeDivFilter = 'all';
+
+    function updateProgressUI() {
+      const total = divisionsData.reduce((acc, d) => acc + d.tasks.length, 0);
+      const completed = Object.values(checkedTasks).filter(Boolean).length;
+      document.getElementById('totalCount').textContent = total;
+      document.getElementById('completedCount').textContent = completed;
+      const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+    }
+
+    function renderDivisions() {
+      divisionGrid.innerHTML = '';
+      const filtered = activeDivFilter === 'all'
+        ? divisionsData
+        : divisionsData.filter(d => d.id === activeDivFilter);
+
+      filtered.forEach(div => {
+        const card = document.createElement('div');
+        card.className = `royal-frame rounded-xl bg-parchment-100/80 p-5 sm:p-6 flex flex-col justify-between ${activeDivFilter !== 'all' ? 'md:col-span-2' : ''}`;
+
+        const tasksHtml = div.tasks.map((task, idx) => {
+          const taskKey = `${div.id}_${idx}`;
+          const isChecked = !!checkedTasks[taskKey];
+          return `
+            <label class="flex items-start gap-3 p-2 rounded-lg hover:bg-parchment-200/50 transition-colors cursor-pointer select-none">
+              <input type="checkbox" data-key="${taskKey}" ${isChecked ? 'checked' : ''} class="task-checkbox mt-1 w-4 h-4 rounded border-mahogany-500 text-espresso-900 focus:ring-antique-gold accent-[#3E2723] cursor-pointer shrink-0" />
+              <span class="text-xs sm:text-[13.5px] leading-relaxed ${isChecked ? 'line-through text-mahogany-500' : 'text-espresso-800'}">
+                <strong class="font-semibold text-espresso-900 mr-1">${idx + 1}.</strong>
+                ${task.text}
+                ${task.urgent ? `<span class="inline-block ml-1.5 px-2 py-0.5 rounded bg-espresso-900 text-parchment-50 text-[10px] font-semibold tracking-wide">${task.urgent}</span>` : ''}
+              </span>
+            </label>
+          `;
+        }).join('');
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-start justify-between gap-2 pb-3 mb-3 border-b border-parchment-300">
+              <div>
+                <h3 class="font-royal font-semibold text-base sm:text-lg text-espresso-900">${div.name}</h3>
+                <p class="text-xs text-mahogany-600">${div.subtitle}</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-md bg-parchment-50 border border-parchment-300 text-[11px] font-semibold text-mahogany-700 shrink-0">
+                ${div.tasks.length} Target
+              </span>
+            </div>
+            <div class="space-y-1">
+              ${tasksHtml}
+            </div>
+          </div>
+        `;
+
+        divisionGrid.appendChild(card);
+      });
+
+      // Bind checkbox change
+      document.querySelectorAll('.task-checkbox').forEach(cb => {
+        cb.addEventListener('change', function () {
+          const key = this.getAttribute('data-key');
+          checkedTasks[key] = this.checked;
+          localStorage.setItem('gemaMoehi8_tasks', JSON.stringify(checkedTasks));
+          renderDivisions();
+          updateProgressUI();
+        });
+      });
+
+      updateProgressUI();
+    }
+
+    // Filter tabs divisi
+    document.querySelectorAll('.div-tab').forEach(tab => {
+      tab.addEventListener('click', function () {
+        document.querySelectorAll('.div-tab').forEach(t => {
+          t.classList.remove('bg-espresso-900', 'text-parchment-50');
+          t.classList.add('bg-parchment-100', 'text-espresso-800', 'border', 'border-parchment-300');
+        });
+        this.classList.remove('bg-parchment-100', 'text-espresso-800', 'border', 'border-parchment-300');
+        this.classList.add('bg-espresso-900', 'text-parchment-50');
+
+        activeDivFilter = this.getAttribute('data-div');
+        renderDivisions();
+      });
+    });
+
+    // Reset checklist
+    document.getElementById('resetChecklistBtn').addEventListener('click', () => {
+      checkedTasks = {};
+      localStorage.removeItem('gemaMoehi8_tasks');
+      renderDivisions();
+    });
+
+    // ==========================================
+    // 7. KEPANITIAAN & MODAL SIMULASI
+    // ==========================================
+    const panitiaGrid = document.getElementById('panitiaGrid');
+    const roleSelect = document.getElementById('roleSelect');
+    let panitiaSlots = JSON.parse(localStorage.getItem('gemaMoehi8_panitia') || 'null') || defaultPanitiaSlots;
+
+    function renderPanitia() {
+      panitiaGrid.innerHTML = '';
+      roleSelect.innerHTML = '';
+
+      panitiaSlots.forEach((slot, index) => {
+        const isFilled = !slot.person.startsWith('Belum Diisi');
+        const card = document.createElement('div');
+        card.className = 'rounded-xl bg-parchment-100/80 border border-parchment-300 p-4 flex flex-col justify-between';
+        card.innerHTML = `
+          <div>
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-antique-dark">${slot.role}</div>
+            <div class="font-serifClassic font-bold text-lg mt-1 ${isFilled ? 'text-espresso-900' : 'text-mahogany-500 italic'}">
+              ${slot.person}
+            </div>
+          </div>
+          <div class="mt-3 pt-2 border-t border-parchment-200 flex items-center justify-between text-[11px] text-mahogany-600">
+            <span>Domisili: <strong class="font-medium text-espresso-800">${slot.domicile}</strong></span>
+            <button data-idx="${index}" class="edit-slot-btn text-antique-dark hover:underline font-medium">Ubah</button>
+          </div>
+        `;
+        panitiaGrid.appendChild(card);
+
+        const opt = document.createElement('option');
+        opt.value = index;
+        opt.textContent = slot.role;
+        roleSelect.appendChild(opt);
+      });
+
+      document.querySelectorAll('.edit-slot-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+          const idx = this.getAttribute('data-idx');
+          roleSelect.value = idx;
+          const current = panitiaSlots[idx];
+          document.getElementById('memberNameInput').value = current.person.startsWith('Belum Diisi') ? '' : current.person;
+          document.getElementById('memberDomicileInput').value = current.domicile === '-' ? '' : current.domicile;
+          openPanitiaModal();
+        });
+      });
+    }
+
+    const panitiaModal = document.getElementById('panitiaModal');
+    function openPanitiaModal() {
+      panitiaModal.classList.remove('hidden');
+      panitiaModal.classList.add('flex');
+    }
+    function closePanitiaModal() {
+      panitiaModal.classList.add('hidden');
+      panitiaModal.classList.remove('flex');
+    }
+
+    document.getElementById('toggleEditPanitiaBtn').addEventListener('click', () => {
+      document.getElementById('memberNameInput').value = '';
+      document.getElementById('memberDomicileInput').value = '';
+      openPanitiaModal();
+    });
+    document.getElementById('closeModalBtn').addEventListener('click', closePanitiaModal);
+    document.getElementById('cancelModalBtn').addEventListener('click', closePanitiaModal);
+
+    document.getElementById('panitiaForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const idx = parseInt(roleSelect.value, 10);
+      const nameVal = document.getElementById('memberNameInput').value.trim();
+      const domVal = document.getElementById('memberDomicileInput').value.trim() || '-';
+
+      if (nameVal) {
+        panitiaSlots[idx].person = nameVal;
+        panitiaSlots[idx].domicile = domVal;
+        localStorage.setItem('gemaMoehi8_panitia', JSON.stringify(panitiaSlots));
+        renderPanitia();
+        closePanitiaModal();
+      }
+    });
+
+    // ==========================================
+    // 8. MOBILE MENU TOGGLE & INISIALISASI
+    // ==========================================
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Jalankan render awal saat halaman dimuat
+    window.addEventListener('DOMContentLoaded', () => {
+      renderTimeline();
+      renderDivisions();
+      renderPanitia();
+    });
+  </script>
+</body>
+</html>
